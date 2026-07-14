@@ -108,6 +108,10 @@
                 <span>All Cards</span>
             </a>
         </div>
+        <a id="btn-toggle-all" class="toggle-all-btn" data-tooltip="Collapse All">
+            <i class="material-icons">unfold_less</i>
+            <span>Collapse All</span>
+        </a>
     </div>
 
     <div class="container">
@@ -124,6 +128,7 @@
         let uniqueSets = new Set();
         let data;
         let protocols = {};
+        let protocolOrder = []; // properly-cased protocol names in protocols.json order
         let groupProtocolDataToggle = true; // default to grouping the data by protocol
         let generatePng = false; // if true, the page will deliver a single png of the requested card
         let generateCardName = ''; // if generating a single card, this will be the card name
@@ -140,11 +145,13 @@
                 uniqueValues.clear();
                 uniqueKeywords.clear();
                 uniqueSets.clear();
+                protocolOrder = [];
 
                 // Transform the protocols array into an object for easy lookup
                 protocolsResponse[0].forEach(function (item) {
                     let key = item.protocol.trim().toLowerCase();
                     protocols[key] = item;
+                    protocolOrder.push(item.protocol);
                 });
                 data = cardsResponse[0];
 
@@ -183,6 +190,11 @@
                 // Native collapsible — delegate on header click
                 $(document).on('click', '.protocol-header', function () {
                     $(this).closest('li').toggleClass('active');
+                    updateToggleAllButton();
+                });
+
+                $('#btn-toggle-all').on('click', function () {
+                    toggleAllGroups();
                 });
 
                 // Filter sidebar open/close
@@ -466,6 +478,22 @@
 
         function displayData(displayItems) {
             let groupedData = groupProtocolDataToggle ? groupByProtocol(displayItems) : displayItems;
+
+            if (groupProtocolDataToggle) {
+                // Include every known protocol, in protocols.json order, even if it
+                // has no cards yet — those render collapsed with a 0 count below.
+                let orderedGroupedData = {};
+                protocolOrder.forEach(function (name) {
+                    orderedGroupedData[name] = groupedData[name] || [];
+                });
+                Object.keys(groupedData).forEach(function (name) {
+                    if (!(name in orderedGroupedData)) {
+                        orderedGroupedData[name] = groupedData[name];
+                    }
+                });
+                groupedData = orderedGroupedData;
+            }
+
             let contentDiv = $('#content');
             let contentUL = $('#protocolList');
 
@@ -489,7 +517,10 @@
                 contentUL.append(rowDiv);
             } else {
                 $.each(groupedData, function (protocol, items) {
-                    let protocolList = $('<li>').addClass('active');
+                    let protocolList = $('<li>');
+                    if (items.length > 0) {
+                        protocolList.addClass('active');
+                    }
                     let protocolClass = sanitizeProtocolName(protocol.toLowerCase());
                     let protocolInfo = protocols[protocol.trim().toLowerCase()];
                     let protocolHeader = $('<div>').addClass('protocol-header collapsible-header ' + protocolClass);
@@ -532,6 +563,30 @@
                     captureAndDownloadPNG(generateCardName);
                 }, 500);
             }
+
+            updateToggleAllButton();
+        }
+
+        function toggleAllGroups() {
+            let allActive = $('#protocolList li').length > 0 && $('#protocolList li:not(.active)').length === 0;
+            $('#protocolList li').toggleClass('active', !allActive);
+            updateToggleAllButton();
+        }
+
+        function updateToggleAllButton() {
+            let btn = $('#btn-toggle-all');
+            let liCount = $('#protocolList li').length;
+
+            if (!groupProtocolDataToggle || liCount === 0) {
+                btn.hide();
+                return;
+            }
+
+            let allActive = $('#protocolList li:not(.active)').length === 0;
+            let label = allActive ? 'Collapse All' : 'Expand All';
+            btn.show();
+            btn.attr('data-tooltip', label);
+            btn.html('<i class="material-icons">' + (allActive ? 'unfold_less' : 'unfold_more') + '</i><span>' + label + '</span>');
         }
 
         function captureAndDownloadPNG(card) {

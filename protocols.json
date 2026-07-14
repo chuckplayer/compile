@@ -178,5 +178,95 @@
         "top": "Raging conflict, but to what end?",
         "bottom": "React, Discard",
         "set": "MN02"
+    },
+    {
+        "protocol": "Ambush",
+        "top": "From the shadows",
+        "bottom": "Flip, Draw, Face-Down",
+        "set": "MN03"
+    },
+    {
+        "protocol": "Envy",
+        "top": "I want what you have",
+        "bottom": "Catch Up, Flip",
+        "set": "MN03"
+    },
+    {
+        "protocol": "Fulcrum",
+        "top": "Balanced on a point",
+        "bottom": "Draw, Swap, Cards In Hand",
+        "set": "MN03"
+    },
+    {
+        "protocol": "Gluttony",
+        "top": "More!",
+        "bottom": "Draw, Clear Cache, Delete",
+        "set": "MN03"
+    },
+    {
+        "protocol": "Greed",
+        "top": "I deserve that",
+        "bottom": "Discard, Repeating Effects",
+        "set": "MN03"
+    },
+    {
+        "protocol": "Lust",
+        "top": "Come here",
+        "bottom": "Forced Play, Control",
+        "set": "MN03"
+    },
+    {
+        "protocol": "Momentum",
+        "top": "P = Mass * Velocity",
+        "bottom": "After Compile, Draw",
+        "set": "MN03"
+    },
+    {
+        "protocol": "Nova",
+        "top": "Devastating critical mass",
+        "bottom": "Stack Size, Shift, Rearrange",
+        "set": "MN03"
+    },
+    {
+        "protocol": "Overwhelm",
+        "top": "Everything everywhere all at once",
+        "bottom": "Play Face-Down, Win More",
+        "set": "MN03"
+    },
+    {
+        "protocol": "Pride",
+        "top": "Only the best",
+        "bottom": "Stay Ahead, Shift, Draw",
+        "set": "MN03"
+    },
+    {
+        "protocol": "Sloth",
+        "top": "Maybe later",
+        "bottom": "Discard, Flip",
+        "set": "MN03"
+    },
+    {
+        "protocol": "Wrath",
+        "top": "Vengeful Anger",
+        "bottom": "Delete, Face-Down",
+        "set": "MN03"
+    },
+    {
+        "protocol": "Flexible",
+        "top": "!Text Needed!",
+        "bottom": "!Text Needed!",
+        "set": "AX03"
+    },
+    {
+        "protocol": "Inert",
+        "top": "!Text Needed!",
+        "bottom": "!Text Needed!",
+        "set": "AX03"
+    },
+    {
+        "protocol": "Rigid",
+        "top": "Stiff and Uncompromising",
+        "bottom": "Play Face-Down, Prevent",
+        "set": "AX03"
     }
 ]
