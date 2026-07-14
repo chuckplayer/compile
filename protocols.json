@@ -253,14 +253,14 @@
     },
     {
         "protocol": "Flexible",
-        "top": "!Text Needed!",
-        "bottom": "!Text Needed!",
+        "top": "Always Fitting",
+        "bottom": "Choice, Shift, Draw",
         "set": "AX03"
     },
     {
         "protocol": "Inert",
-        "top": "!Text Needed!",
-        "bottom": "!Text Needed!",
+        "top": "Is this thing on?",
+        "bottom": "Negate Face-Up, Symmetrical",
         "set": "AX03"
     },
     {
