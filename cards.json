@@ -133,14 +133,13 @@
         },
         "middle": {
             "emphasis": "",
-            "text": ""
+            "text": "Put 1 of your opponent's covered or uncovered face-down cards into your hand."
         },
         "bottom": {
             "emphasis": "",
             "text": ""
         },
-        "keywords": {
-        },
+        "keywords": {},
         "set": "AX02"
     },
     {
@@ -156,12 +155,14 @@
         },
         "bottom": {
             "emphasis": "After a player refreshes:",
-            "text": "Draw the top card of your opponent´s deck. Discard 1 card into their trash."
+            "text": "Draw the top card of your opponent's deck. Discard 1 card into their trash."
         },
         "keywords": {
             "discard": true,
             "refresh": true,
-            "draw": true
+            "draw": true,
+            "top-deck": true,
+            "trash": true
         },
         "set": "AX02"
     },
@@ -177,13 +178,16 @@
             "text": ""
         },
         "bottom": {
-            "emphasis": "",
-            "text": ""
+            "emphasis": "End:",
+            "text": "Play the top card of your opponent's deck face-down in this stack."
         },
         "keywords": {
+            "play": true,
+            "top-deck": true
         },
         "set": "AX02"
-    },    {
+    },
+    {
         "protocol": "Assimilation",
         "value": 3,
         "top": {
@@ -198,8 +202,7 @@
             "emphasis": "",
             "text": ""
         },
-        "keywords": {
-        },
+        "keywords": {},
         "set": "AX02"
     },
     {
@@ -211,14 +214,15 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "Draw the top card of your opponent´s deck. Your opponent draws the top card of your deck."
+            "text": "Draw the top card of your opponent's deck. Your opponent draws the top card of your deck."
         },
         "bottom": {
             "emphasis": "",
             "text": ""
         },
         "keywords": {
-            "draw": true
+            "draw": true,
+            "top-deck": true
         },
         "set": "AX02"
     },
@@ -231,7 +235,7 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "You discard 1 card."
+            "text": "Discard 1 card."
         },
         "bottom": {
             "emphasis": "",
@@ -239,6 +243,27 @@
         },
         "keywords": {
             "discard": true
+        },
+        "set": "AX02"
+    },
+    {
+        "protocol": "Assimilation",
+        "value": 6,
+        "top": {
+            "emphasis": "",
+            "text": ""
+        },
+        "middle": {
+            "emphasis": "",
+            "text": ""
+        },
+        "bottom": {
+            "emphasis": "End:",
+            "text": "Play the top card of your deck face-down on your opponent's side."
+        },
+        "keywords": {
+            "play": true,
+            "top-deck": true
         },
         "set": "AX02"
     },
@@ -251,18 +276,22 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "In each line, flip 1 covered card."
+            "text": "Flip 1 covered card in each line."
         },
         "bottom": {
             "emphasis": "Start:",
-            "text": "Draw the top card of your opponent´s deck. Your opponent draws the top card of your deck."
+            "text": "Draw the top card of your opponent's deck. Your opponent draws the top card of your deck."
         },
         "keywords": {
             "line": true,
             "flip": true,
-            "draw": true
+            "draw": true,
+            "top-deck": true
         },
-        "set": "MN02"
+        "set": "MN02",
+        "clarifications": [
+            "When Chaos 0's middle command triggers, the owner notes each line that needs to be acted in. Then, they choose which line to process, one at a time. For each line, they select a covered card to flip, processing the consequences of that flip before addressing the next line. Covered cards never activate their middle command when flipped."
+        ]
     },
     {
         "protocol": "Chaos",
@@ -273,7 +302,7 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "Rearrange your protocols. Rearrange your opponent´s protocols."
+            "text": "Rearrange your protocols. Rearrange your opponent's protocols."
         },
         "bottom": {
             "emphasis": "",
@@ -282,7 +311,10 @@
         "keywords": {
             "rearrange": true
         },
-        "set": "MN02"
+        "set": "MN02",
+        "clarifications": [
+            "You must make a change to the protocols of both players."
+        ]
     },
     {
         "protocol": "Chaos",
@@ -319,8 +351,7 @@
             "emphasis": "",
             "text": "This card may be played without matching protocols."
         },
-        "keywords": {
-        },
+        "keywords": {},
         "set": "MN02"
     },
     {
@@ -340,7 +371,8 @@
         },
         "keywords": {
             "hand": true,
-            "discard": true
+            "discard": true,
+            "draw": true
         },
         "set": "MN02"
     },
@@ -353,7 +385,7 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "You discard 1 card."
+            "text": "Discard 1 card."
         },
         "bottom": {
             "emphasis": "",
@@ -403,7 +435,9 @@
         "keywords": {
             "reveal": true,
             "hand": true,
-            "draw": true
+            "draw": true,
+            "discard": true,
+            "top-deck": true
         },
         "set": "MN02"
     },
@@ -425,7 +459,8 @@
         "keywords": {
             "reveal": true,
             "draw": true,
-            "play": true
+            "play": true,
+            "shuffle": true
         },
         "set": "MN02"
     },
@@ -446,7 +481,8 @@
         },
         "keywords": {
             "reveal": true,
-            "draw": true
+            "draw": true,
+            "shuffle": true
         },
         "set": "MN02"
     },
@@ -466,7 +502,9 @@
             "text": ""
         },
         "keywords": {
-            "discard": true
+            "discard": true,
+            "shuffle": true,
+            "trash": true
         },
         "set": "MN02"
     },
@@ -479,7 +517,7 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "You discard 1 card."
+            "text": "Discard 1 card."
         },
         "bottom": {
             "emphasis": "",
@@ -494,8 +532,8 @@
         "protocol": "Corruption",
         "value": 0,
         "top": {
-            "emphasis": "Flip:",
-            "text": "Flip 1 face-up covered or uncovered card in this stack other than this card."
+            "emphasis": "Start:",
+            "text": "Flip 1 other face-up covered or uncovered card in this stack."
         },
         "middle": {
             "emphasis": "",
@@ -503,7 +541,7 @@
         },
         "bottom": {
             "emphasis": "",
-            "text": "You may play this card in any line on either player´s side."
+            "text": "This card may be played on either player's side without matching protocols."
         },
         "keywords": {
             "flip": true,
@@ -523,11 +561,12 @@
             "text": "Return 1 card."
         },
         "bottom": {
-            "emphasis": "When a card would be returned to your opponent´s hand:",
+            "emphasis": "When a card would be returned to your opponent's hand:",
             "text": "Put that card on top of their deck face-down instead."
         },
         "keywords": {
-            "return": true
+            "return": true,
+            "top-deck": true
         },
         "set": "MN02"
     },
@@ -536,7 +575,7 @@
         "value": 2,
         "top": {
             "emphasis": "After you discard cards:",
-            "text": " Your opponent discards 1 card."
+            "text": "Your opponent discards 1 card."
         },
         "middle": {
             "emphasis": "",
@@ -581,7 +620,7 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "You discard 1 card."
+            "text": "Discard 1 card."
         },
         "bottom": {
             "emphasis": "",
@@ -597,7 +636,7 @@
         "value": 6,
         "top": {
             "emphasis": "End:",
-            "text": " Either discard 1 card or delete this card."
+            "text": "Either discard 1 card or delete this card."
         },
         "middle": {
             "emphasis": "",
@@ -608,9 +647,13 @@
             "text": ""
         },
         "keywords": {
-            "discard": true
+            "discard": true,
+            "delete": true
         },
-        "set": "MN02"
+        "set": "MN02",
+        "clarifications": [
+            "This will trigger the middle command of the card it was covering if it deletes itself at the end of turn."
+        ]
     },
     {
         "protocol": "Courage",
@@ -643,7 +686,7 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "Delete 1 of your opponent´s cards in a line where they have a highter total value than you do"
+            "text": "Delete 1 of your opponent's cards in a line where they have a higher total value than you do."
         },
         "bottom": {
             "emphasis": "",
@@ -663,11 +706,11 @@
         },
         "middle": {
             "emphasis": "",
-            "text": ""
+            "text": "Draw 1 card."
         },
         "bottom": {
             "emphasis": "End:",
-            "text": "If your opponent has a highter total value than you do in this line, draw 1 card."
+            "text": "If your opponent has a higher total value than you do in this line, draw 1 card."
         },
         "keywords": {
             "line": true,
@@ -694,7 +737,10 @@
             "shift": true,
             "line": true
         },
-        "set": "MN02"
+        "set": "MN02",
+        "clarifications": [
+            "Multiple lines can be tied for “highest total value”. In this case, the player chooses."
+        ]
     },
     {
         "protocol": "Courage",
@@ -705,7 +751,7 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "You discard 1 card."
+            "text": "Discard 1 card."
         },
         "bottom": {
             "emphasis": "",
@@ -886,7 +932,10 @@
             "delete": true,
             "line": true
         },
-        "set": "MN01"
+        "set": "MN01",
+        "clarifications": [
+            "When Death 0's middle command triggers, the owner notes the lines that need to be acted in. Then, they choose which line to process, one at a time. For each line, they select an uncovered card to delete, processing the consequences of that delete before addressing the next line."
+        ]
     },
     {
         "protocol": "Death",
@@ -993,6 +1042,28 @@
     },
     {
         "protocol": "Diversity",
+        "value": 0,
+        "top": {
+            "emphasis": "",
+            "text": ""
+        },
+        "middle": {
+            "emphasis": "",
+            "text": "If there are 6 different protocols on cards in the field, flip the Diversity protocol to the compiled side."
+        },
+        "bottom": {
+            "emphasis": "End:",
+            "text": "You may play 1 non-Diversity card in this line."
+        },
+        "keywords": {
+            "compile": true,
+            "flip": true,
+            "play": true
+        },
+        "set": "AX02"
+    },
+    {
+        "protocol": "Diversity",
         "value": 1,
         "top": {
             "emphasis": "",
@@ -1000,13 +1071,15 @@
         },
         "middle": {
             "emphasis": "",
-            "text": ""
+            "text": "Shift 1 card. Draw cards equal to the number of different protocols on cards in this line."
         },
         "bottom": {
             "emphasis": "",
             "text": ""
         },
         "keywords": {
+            "draw": true,
+            "shift": true
         },
         "set": "AX02"
     },
@@ -1025,8 +1098,7 @@
             "emphasis": "",
             "text": ""
         },
-        "keywords": {
-        },
+        "keywords": {},
         "set": "AX02"
     },
     {
@@ -1034,7 +1106,7 @@
         "value": 3,
         "top": {
             "emphasis": "",
-            "text": ""
+            "text": "Your total value in this line is increased by 2 if there are any non-Diversity face-up cards in this stack."
         },
         "middle": {
             "emphasis": "",
@@ -1044,8 +1116,7 @@
             "emphasis": "",
             "text": ""
         },
-        "keywords": {
-        },
+        "keywords": {},
         "set": "AX02"
     },
     {
@@ -1057,13 +1128,14 @@
         },
         "middle": {
             "emphasis": "",
-            "text": ""
+            "text": "Flip 1 card with a value less than the number of different protocols on cards in the field."
         },
         "bottom": {
             "emphasis": "",
             "text": ""
         },
         "keywords": {
+            "flip": true
         },
         "set": "AX02"
     },
@@ -1076,7 +1148,7 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "You discard 1 card."
+            "text": "Discard 1 card."
         },
         "bottom": {
             "emphasis": "",
@@ -1092,7 +1164,7 @@
         "value": 6,
         "top": {
             "emphasis": "End:",
-            "text": "If there are not at least 3 different protocols on cards in the field, delete this card."
+            "text": "If there are not at least 4 different protocols on cards in the field, delete this card."
         },
         "middle": {
             "emphasis": "",
@@ -1103,7 +1175,7 @@
             "text": ""
         },
         "keywords": {
-            "delete" :true
+            "delete": true
         },
         "set": "AX02"
     },
@@ -1112,7 +1184,7 @@
         "value": 0,
         "top": {
             "emphasis": "",
-            "text": "During your turn, your opponent´s cards do not have middle commands."
+            "text": "During your turn, your opponent's cards do not have middle commands."
         },
         "middle": {
             "emphasis": "",
@@ -1128,7 +1200,6 @@
         },
         "set": "MN02"
     },
-
     {
         "protocol": "Fear",
         "value": 1,
@@ -1160,7 +1231,7 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "Return 1 of your opponent´s cards."
+            "text": "Return 1 of your opponent's cards."
         },
         "bottom": {
             "emphasis": "",
@@ -1180,11 +1251,11 @@
         },
         "middle": {
             "emphasis": "",
-            "text": ""
+            "text": "Shift 1 of your opponent's covered or uncovered cards in this line."
         },
         "bottom": {
             "emphasis": "",
-            "text": "Shift 1 of your opponent´s covered or uncovered cards in this line."
+            "text": ""
         },
         "keywords": {
             "shift": true,
@@ -1222,18 +1293,17 @@
         },
         "middle": {
             "emphasis": "",
-            "text": ""
+            "text": "Discard 1 card."
         },
         "bottom": {
             "emphasis": "",
-            "text": "You discard a card."
+            "text": ""
         },
         "keywords": {
             "discard": true
         },
         "set": "MN02"
     },
-
     {
         "protocol": "Fire",
         "value": 0,
@@ -1378,7 +1448,8 @@
         "keywords": {
             "play": true,
             "line": true,
-            "face-down": true
+            "face-down": true,
+            "top-deck": true
         },
         "set": "MN01"
     },
@@ -1424,7 +1495,10 @@
             "shift": true,
             "line": true
         },
-        "set": "MN01"
+        "set": "MN01",
+        "clarifications": [
+            "Gravity 2 will still shift the flipped card if it's covered. “That card” references a specific card that supersedes the covered manipulation rule."
+        ]
     },
     {
         "protocol": "Gravity",
@@ -1486,7 +1560,8 @@
         "keywords": {
             "play": true,
             "line": true,
-            "face-down": true
+            "face-down": true,
+            "top-deck": true
         },
         "set": "MN01"
     },
@@ -1549,7 +1624,11 @@
         "keywords": {
             "delete": true
         },
-        "set": "AX01"
+        "set": "AX01",
+        "clarifications": [
+            "Multiple cards can be tied for the highest value. The player would choose one of the tied cards.",
+            "If Hate 2 is the highest value card you own it deletes itself as a result of the first clause. Thus, the second clause no longer exists and does not trigger."
+        ]
     },
     {
         "protocol": "Hate",
@@ -1638,6 +1717,26 @@
     },
     {
         "protocol": "Ice",
+        "value": 4,
+        "top": {
+            "emphasis": "",
+            "text": ""
+        },
+        "middle": {
+            "emphasis": "",
+            "text": ""
+        },
+        "bottom": {
+            "emphasis": "",
+            "text": "This card cannot be flipped."
+        },
+        "keywords": {
+            "flip": true
+        },
+        "set": "MN02"
+    },
+    {
+        "protocol": "Ice",
         "value": 5,
         "top": {
             "emphasis": "",
@@ -1645,7 +1744,7 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "You discard 1 card."
+            "text": "Discard 1 card."
         },
         "bottom": {
             "emphasis": "",
@@ -1680,12 +1779,12 @@
         "protocol": "Ice",
         "value": 3,
         "top": {
-            "emphasis": "",
-            "text": ""
+            "emphasis": "End:",
+            "text": "If this card is covered, you may shift it."
         },
         "middle": {
             "emphasis": "",
-            "text": "If this card is covered, you may shift it."
+            "text": ""
         },
         "bottom": {
             "emphasis": "",
@@ -1693,26 +1792,6 @@
         },
         "keywords": {
             "shift": true
-        },
-        "set": "MN02"
-    },
-    {
-        "protocol": "Ice",
-        "value": 5,
-        "top": {
-            "emphasis": "",
-            "text": ""
-        },
-        "middle": {
-            "emphasis": "",
-            "text": "You discard 1 card."
-        },
-        "bottom": {
-            "emphasis": "",
-            "text": ""
-        },
-        "keywords": {
-            "discard": true
         },
         "set": "MN02"
     },
@@ -1732,9 +1811,13 @@
             "text": ""
         },
         "keywords": {
-            "hand": true
+            "hand": true,
+            "draw": true
         },
-        "set": "MN02"
+        "set": "MN02",
+        "clarifications": [
+            "Cards are drawn in a batch. Refreshing with 0 cards in hand will draw you 5 cards."
+        ]
     },
     {
         "protocol": "Life",
@@ -1756,9 +1839,14 @@
             "play": true,
             "covered": true,
             "line": true,
-            "face-down": true
+            "face-down": true,
+            "top-deck": true
         },
-        "set": "MN01"
+        "set": "MN01",
+        "clarifications": [
+            "When Life 0's middle command triggers, the owner notes the lines that need to be acted in. Then, they choose which line to process, one at a time. For each line, they play the top card of their deck face-down, processing the consequences of that card play before addressing the next line. If Life 0 gets covered during this process, its middle command stops.",
+            "Playing cards from the top of a deck does not force a shuffle if that deck is empty."
+        ]
     },
     {
         "protocol": "Life",
@@ -1821,7 +1909,8 @@
             "play": true,
             "covered": true,
             "line": true,
-            "face-down": true
+            "face-down": true,
+            "top-deck": true
         },
         "set": "MN01"
     },
@@ -1884,7 +1973,13 @@
             "draw": true,
             "flip": true
         },
-        "set": "MN01"
+        "set": "MN01",
+        "clarifications": [
+            "The middle command reads ”Flip 1 card. Draw cards equal to that card’s value.” When played, the card owner chooses one uncovered card, flips that card, and then resolves any triggered text. Then, they draw cards equal to the current value of the chosen card (e.g. Light 0 selects Fire 5. First, Fire 5 is flipped face-down. Then, Light 0 checks the current value of the card, which is now 2. As a result, the active player draws 2 cards.)"
+        ],
+        "rulings": [
+            "If the chosen card is removed from play, it is still referred to directly by the ”that card” text on Light 0. (e.g. Light 0 selects Metal 6. First, Metal 6's top command triggers: because it is about to be flipped, it deletes itself. Then, Light 0 checks the value of Metal 6, and, if it’s in the trash, its current value is 6 since all cards in the trash are face-up. The active player draws 6 cards. If the Metal 6 is private information (i.e. it was shuffled into your deck) it has a value of 2.)"
+        ]
     },
     {
         "protocol": "Light",
@@ -1950,7 +2045,10 @@
             "line": true,
             "face-down": true
         },
-        "set": "MN01"
+        "set": "MN01",
+        "clarifications": [
+            "The face-down cards shifted by Light 3 maintain the same relative positioning in their stacks and are all moved to the same line."
+        ]
     },
     {
         "protocol": "Light",
@@ -2010,7 +2108,8 @@
         },
         "keywords": {
             "draw": true,
-            "give": true
+            "give": true,
+            "top-deck": true
         },
         "set": "AX01"
     },
@@ -2075,7 +2174,6 @@
             "flip": true,
             "reveal": true,
             "hand": true
-
         },
         "set": "AX01"
     },
@@ -2139,7 +2237,10 @@
             "reveal": true,
             "play": true
         },
-        "set": "MN02"
+        "set": "MN02",
+        "clarifications": [
+            "The played card must be one that you drew with Luck 0. You can play the card face-up or face-down."
+        ]
     },
     {
         "protocol": "Luck",
@@ -2150,7 +2251,7 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "Play the top card of your deck face-down. Flip that card, ignoring its middle commands."
+            "text": "Play the top card of your deck face-down. Flip that card, ignoring its middle command."
         },
         "bottom": {
             "emphasis": "",
@@ -2159,9 +2260,13 @@
         "keywords": {
             "play": true,
             "face-down": true,
-            "flip": true
+            "flip": true,
+            "top-deck": true
         },
-        "set": "MN02"
+        "set": "MN02",
+        "clarifications": [
+            "The middle command is only ignored for the flip."
+        ]
     },
     {
         "protocol": "Luck",
@@ -2180,7 +2285,8 @@
         },
         "keywords": {
             "discard": true,
-            "draw": true
+            "draw": true,
+            "top-deck": true
         },
         "set": "MN02"
     },
@@ -2193,7 +2299,7 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "State a protocol. Discard the top card of your opponent´s deck. If the discarded card matches the stated protocol, delete 1 card."
+            "text": "State a protocol. Discard the top card of your opponent's deck. If the discarded card matched the stated protocol, delete 1 card."
         },
         "bottom": {
             "emphasis": "",
@@ -2201,7 +2307,8 @@
         },
         "keywords": {
             "discard": true,
-            "delete": true
+            "delete": true,
+            "top-deck": true
         },
         "set": "MN02"
     },
@@ -2223,7 +2330,8 @@
         "keywords": {
             "discard": true,
             "delete": true,
-            "covered": true
+            "covered": true,
+            "top-deck": true
         },
         "set": "MN02"
     },
@@ -2236,7 +2344,7 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "You discard 1 card."
+            "text": "Discard 1 card."
         },
         "bottom": {
             "emphasis": "",
@@ -2287,7 +2395,10 @@
             "draw": true,
             "compile": true
         },
-        "set": "MN01"
+        "set": "MN01",
+        "clarifications": [
+            "Metal 1 prevents your opponent from taking the compile action on their next turn, provided the text is visible. Since a player gets 1 action on their turn (compile, play, or refresh), they must either play or refresh on their next turn since they cannot compile."
+        ]
     },
     {
         "protocol": "Metal",
@@ -2372,18 +2483,22 @@
             "flip": true,
             "covered": true
         },
-        "set": "MN01"
+        "set": "MN01",
+        "clarifications": [
+            "When Metal 6 deletes itself because of its top command, if it is covering a card with text that would trigger, that text triggers before the committed card enters the field.",
+            "When Metal 6 deletes itself as a result of being flipped, the “flip” command is used up and cannot be used on another card, nor can it be used on Metal 6 in the trash, as cards in the trash can’t be flipped."
+        ]
     },
     {
         "protocol": "Mirror",
         "value": 0,
         "top": {
             "emphasis": "",
-            "text": "Your total value in this line is increased by 1 for each of your opponent´s cards in this line."
+            "text": "Your total value in this line is increased by 1 for each of your opponent's cards in this line."
         },
         "middle": {
             "emphasis": "",
-            "text": "You discard 1 card."
+            "text": ""
         },
         "bottom": {
             "emphasis": "",
@@ -2403,15 +2518,17 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "You discard 1 card."
+            "text": ""
         },
         "bottom": {
             "emphasis": "End:",
-            "text": "You may resolve the middle command of 1 of your opponent´s cards as if it were on this card."
+            "text": "You may resolve the middle command of 1 of your opponent's cards as if it were on this card."
         },
-        "keywords": {
-        },
-        "set": "MN02"
+        "keywords": {},
+        "set": "MN02",
+        "clarifications": [
+            "Mirror 1’s bottom text is blocked by Fear 0 because the text is treated “as if it were on this card” but there’s no text to copy because Fear 0 says the “cards do not have middle commands”."
+        ]
     },
     {
         "protocol": "Mirror",
@@ -2431,7 +2548,10 @@
         "keywords": {
             "swap": true
         },
-        "set": "MN02"
+        "set": "MN02",
+        "clarifications": [
+            "The swapped cards keep the same relative positions. A stack must have at least 1 card in it to swap."
+        ]
     },
     {
         "protocol": "Mirror",
@@ -2442,7 +2562,7 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "Flip 1 of your cards. Flip 1 of your opponent´s cards in the same line."
+            "text": "Flip 1 of your cards. Flip 1 of your opponent's cards in the same line."
         },
         "bottom": {
             "emphasis": "",
@@ -2452,7 +2572,10 @@
             "flip": true,
             "line": true
         },
-        "set": "MN02"
+        "set": "MN02",
+        "clarifications": [
+            "If Mirror 3 flips itself first, the second flip doesn’t happen."
+        ]
     },
     {
         "protocol": "Mirror",
@@ -2463,7 +2586,7 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "You discard 1 card."
+            "text": ""
         },
         "bottom": {
             "emphasis": "After your opponent draws cards:",
@@ -2483,7 +2606,7 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "You discard 1 card."
+            "text": "Discard 1 card."
         },
         "bottom": {
             "emphasis": "",
@@ -2511,10 +2634,13 @@
         },
         "keywords": {
             "discard": true,
-            "draw" : true,
+            "draw": true,
             "hand": true
         },
-        "set": "MN02"
+        "set": "MN02",
+        "clarifications": [
+            "The owner decides which player discards their hand first."
+        ]
     },
     {
         "protocol": "Peace",
@@ -2547,7 +2673,7 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "You may discard 1 card. Flip 1 card thas has a value greater than the number of cards in your hand."
+            "text": "You may discard 1 card. Flip 1 card that has a value greater than the number of cards in your hand."
         },
         "bottom": {
             "emphasis": "",
@@ -2569,10 +2695,10 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "You discard 1 card."
+            "text": ""
         },
         "bottom": {
-            "emphasis": "After you discard cards during your opponent´s turn:",
+            "emphasis": "After you discard cards during your opponent's turn:",
             "text": "Draw 1 card."
         },
         "keywords": {
@@ -2590,7 +2716,7 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "You discard 1 card."
+            "text": "Discard 1 card."
         },
         "bottom": {
             "emphasis": "",
@@ -2610,7 +2736,7 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "If you have more then 1 card in your hand, flip this card."
+            "text": "If you have more than 1 card in your hand, flip this card."
         },
         "bottom": {
             "emphasis": "",
@@ -2693,7 +2819,7 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "Flip each other face-up card."
+            "text": "Flip each other uncovered face-up card."
         },
         "bottom": {
             "emphasis": "",
@@ -2702,7 +2828,11 @@
         "keywords": {
             "flip": true
         },
-        "set": "MN01"
+        "set": "MN01",
+        "clarifications": [
+            "The middle command reads “Flip each other face-up card.” This only affects uncovered cards, since it does not say “all”.",
+            "When Plague 3's middle command triggers, the owner notes each uncovered face-up card. Then, they choose which card to process, one at a time. For each card, they flip it and process any consequences before addressing the next card"
+        ]
     },
     {
         "protocol": "Plague",
@@ -2891,9 +3021,13 @@
         "keywords": {
             "play": true,
             "line": true,
-            "face-down": true
+            "face-down": true,
+            "top-deck": true
         },
-        "set": "MN02"
+        "set": "MN02",
+        "clarifications": [
+            "Both Smoke 0 and 3 count your opponent’s face-down cards."
+        ]
     },
     {
         "protocol": "Smoke",
@@ -2957,7 +3091,10 @@
             "face-down": true,
             "line": true
         },
-        "set": "MN02"
+        "set": "MN02",
+        "clarifications": [
+            "Both Smoke 0 and 3 count your opponent’s face-down cards."
+        ]
     },
     {
         "protocol": "Smoke",
@@ -2990,7 +3127,7 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "You discard 1 card."
+            "text": "Discard 1 card."
         },
         "bottom": {
             "emphasis": "",
@@ -3060,9 +3197,13 @@
         "keywords": {
             "shift": true,
             "covered": true,
-            "delete": true
+            "delete": true,
+            "compile": true
         },
-        "set": "MN01"
+        "set": "MN01",
+        "clarifications": [
+            "When compiling, all cards in the line are deleted at the same time. When Speed 2 would be deleted this way, instead, you shift it to another line, preventing the delete of Speed 2 only, and not altering the compile."
+        ]
     },
     {
         "protocol": "Speed",
@@ -3146,7 +3287,10 @@
             "refresh": true,
             "cache": true
         },
-        "set": "MN01"
+        "set": "MN01",
+        "clarifications": [
+            "When you refresh as instructed, it is a normal refresh action, including spending the control component, if applicable."
+        ]
     },
     {
         "protocol": "Spirit",
@@ -3220,7 +3364,7 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "Swap the positions of 2 of your protocols"
+            "text": "Swap the positions of 2 of your protocols."
         },
         "bottom": {
             "emphasis": "",
@@ -3268,7 +3412,8 @@
         },
         "keywords": {
             "play": true,
-            "shuffle": true
+            "shuffle": true,
+            "trash": true
         },
         "set": "MN02"
     },
@@ -3298,7 +3443,7 @@
         "value": 2,
         "top": {
             "emphasis": "After you shuffle your deck:",
-            "text": "Draw 1 card and you may shift this card."
+            "text": "Draw 1 card. Then, you may shift this card."
         },
         "middle": {
             "emphasis": "",
@@ -3311,7 +3456,8 @@
         "keywords": {
             "shuffle": true,
             "draw": true,
-            "shift": true
+            "shift": true,
+            "trash": true
         },
         "set": "MN02"
     },
@@ -3334,7 +3480,8 @@
             "reveal": true,
             "play": true,
             "face-down": true,
-            "line": true
+            "line": true,
+            "trash": true
         },
         "set": "MN02"
     },
@@ -3368,7 +3515,7 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "You discard 1 card."
+            "text": "Discard 1 card."
         },
         "bottom": {
             "emphasis": "",
@@ -3391,8 +3538,8 @@
             "text": "If there is another Unity card in the field, either flip 1 card or draw 1 card."
         },
         "bottom": {
-            "emphasis": "When this card would be flipped by a Unity card: ",
-            "text": "First flip one card or draw 1 card."
+            "emphasis": "When this card would be covered by a Unity card:",
+            "text": "First, either flip 1 card or draw 1 card."
         },
         "keywords": {
             "flip": true,
@@ -3404,19 +3551,24 @@
         "protocol": "Unity",
         "value": 1,
         "top": {
-            "emphasis": "",
-            "text": ""
+            "emphasis": "Start:",
+            "text": "If this card is covered, you may shift this card."
         },
         "middle": {
             "emphasis": "",
-            "text": ""
+            "text": "If there are 5 or more Unity cards in the field, flip the Unity protocol to the compiled side and delete all cards in that line."
         },
         "bottom": {
             "emphasis": "",
-            "text": ""
+            "text": "Unity cards may be played face-up in this line."
         },
         "keywords": {
-            "discard": true
+            "discard": true,
+            "compile": true,
+            "delete": true,
+            "flip": true,
+            "play": true,
+            "shift": true
         },
         "set": "AX02"
     },
@@ -3429,14 +3581,15 @@
         },
         "middle": {
             "emphasis": "",
-            "text": ""
+            "text": "Draw cards equal to the number of Unity cards in the field."
         },
         "bottom": {
             "emphasis": "",
             "text": ""
         },
         "keywords": {
-            "discard": true
+            "discard": true,
+            "draw": true
         },
         "set": "AX02"
     },
@@ -3449,7 +3602,7 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "If there is another Unity card in the field, you may flip 1 card."
+            "text": "If there is another Unity card in the field, you may flip 1 face-up card."
         },
         "bottom": {
             "emphasis": "",
@@ -3464,8 +3617,8 @@
         "protocol": "Unity",
         "value": 4,
         "top": {
-            "emphasis": "",
-            "text": ""
+            "emphasis": "End:",
+            "text": "If your hand is empty, reveal your deck, draw all Unity cards from it, and shuffle your deck."
         },
         "middle": {
             "emphasis": "",
@@ -3476,7 +3629,10 @@
             "text": ""
         },
         "keywords": {
-            "discard": true
+            "discard": true,
+            "draw": true,
+            "reveal": true,
+            "shuffle": true
         },
         "set": "AX02"
     },
@@ -3489,13 +3645,14 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "You discard 1 card."
+            "text": "Discard 1 card."
         },
         "bottom": {
             "emphasis": "",
             "text": ""
         },
         "keywords": {
+            "discard": true
         },
         "set": "AX02"
     },
@@ -3508,7 +3665,7 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "You discard 1 card."
+            "text": ""
         },
         "bottom": {
             "emphasis": "After your opponent draws cards:",
@@ -3531,7 +3688,7 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "You discard 1 card."
+            "text": ""
         },
         "bottom": {
             "emphasis": "After your opponent refreshes:",
@@ -3598,7 +3755,7 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "our opponent discards 1 card."
+            "text": "Your opponent discards 1 card."
         },
         "bottom": {
             "emphasis": "",
@@ -3618,7 +3775,7 @@
         },
         "middle": {
             "emphasis": "",
-            "text": "You discard 1 card."
+            "text": "Discard 1 card."
         },
         "bottom": {
             "emphasis": "",
@@ -3667,9 +3824,14 @@
         "keywords": {
             "play": true,
             "line": true,
-            "face-down": true
+            "face-down": true,
+            "top-deck": true
         },
-        "set": "MN01"
+        "set": "MN01",
+        "clarifications": [
+            "When Water 1's middle command triggers, the owner notes the lines that need to be acted in. Then, they choose which line to process, one at a time. For each line, they play the top card of their deck face-down, processing the consequences of that card play before addressing the next line.",
+            "Playing cards from the top of a deck does not force a shuffle if that deck is empty."
+        ]
     },
     {
         "protocol": "Water",
